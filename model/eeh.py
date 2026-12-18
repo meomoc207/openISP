@@ -44,6 +44,7 @@ class EE:
         for y in range(img_pad.shape[0] - 2):
             for x in range(img_pad.shape[1] - 4):
                 em_img[y,x] = np.sum(np.multiply(img_pad[y:y+3, x:x+5], self.edge_filter[:, :])) / 8
-                ee_img[y,x] = img_pad[y+1,x+2] + self.emlut(em_img[y,x], self.thres, self.gain, self.emclip)
+                # FIX: int() de NumPy 2 khong bao OverflowError khi cong uint16 voi so am
+                ee_img[y,x] = int(img_pad[y+1,x+2]) + self.emlut(em_img[y,x], self.thres, self.gain, self.emclip)
         self.img = ee_img
         return self.clipping(), em_img

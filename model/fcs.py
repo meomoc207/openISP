@@ -29,6 +29,7 @@ class FCS:
                     uvgain = self.intercept - self.slope * self.edgemap[y,x]
                 else:
                     uvgain = 0
-                fcs_img[y,x,:] = uvgain * (self.img[y,x,:]) / 256 + 128
+                # FIX: tru offset 128 truoc khi nhan gain; astype(int) de uint8 khong tran so (truoc day U,V luon = 128 -> anh xam)
+                fcs_img[y,x,:] = uvgain * (self.img[y,x,:].astype(int) - 128) / 256 + 128
         self.img = fcs_img
         return self.clipping()
