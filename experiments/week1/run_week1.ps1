@@ -1,8 +1,3 @@
-# TU VIET (Claude, 2026-12-18). Ban PowerShell cua run_week1.sh cho Windows.
-# Chay tu thu muc nay, trong .venv da cai requirements.txt:
-#   .\run_week1.ps1                                    # chi chay ban da sua tren raw\test.RAW
-#   .\run_week1.ps1 -Cr2 C:\duong\dan\RAW_CANON_5DMARK2_PREPROD.CR2
-#   .\run_week1.ps1 -Upstream C:\duong\dan\openISP-231add9 -Cr2 ...   # them so sanh voi ban goc
 param([string]$Upstream = "", [string]$Cr2 = "", [string]$Out = "")
 $ErrorActionPreference = "Stop"
 $Here = $PSScriptRoot
